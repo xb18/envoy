@@ -4,6 +4,9 @@ permissions:
   contents: read
 
 on:
+  push:  # TEST ONLY
+    branches:
+    - test-junit
   schedule:
   # The runs of the last day and a bit, every six hours. EngFlow keeps the XML for under three
   # weeks, and a run which is in the bucket already is not collected again, so each run is tried
@@ -155,6 +158,7 @@ jobs:
       && needs.collect.result != 'skipped'
       && github.repository == 'envoyproxy/envoy'
       && (github.event_name == 'schedule'
+          || github.event_name == 'push'
           || inputs.upload)
     permissions:
       contents: read
